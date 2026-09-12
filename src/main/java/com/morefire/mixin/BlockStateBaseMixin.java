@@ -20,10 +20,11 @@ public abstract class BlockStateBaseMixin {
     @Inject(method = "canBeReplaced(Lnet/minecraft/world/level/material/Fluid;)Z", at = @At("HEAD"), cancellable = true)
     private void morefire$waterCanReplace(Fluid fluid, org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Boolean> callback) {
         BlockState state = (BlockState) (Object) this;
-        if (state.getBlock() instanceof BaseFireBlock && fluid == Fluids.WATER) {
+        if (state.getBlock() instanceof BaseFireBlock && (fluid == Fluids.WATER || fluid == Fluids.FLOWING_WATER)) {
             var id = ForgeRegistries.BLOCKS.getKey(state.getBlock());
             var definition = com.morefire.MoreFireRegistry.get(id);
-            if (definition != null && definition.blockWaterExtinguish()) callback.setReturnValue(true);
+            callback.setReturnValue(definition != null
+                    && MoreFireRuntime.shouldWaterReplaceFire(definition.blockWaterExtinguish()));
         }
     }
 

@@ -6,14 +6,7 @@ function configureFire(id, callback) {
 }
 
 configureFire('minecraft:fire', fire => {
-  fire.setDefinitionColor(0xFF6A00)
-    .setAutoEntityFireColor(true)
-    .setBlockRainExtinguish(true)
-    .setBlockWaterExtinguish(true)
-    .setEntityRainExtinguish(true)
-    .setEntityWaterExtinguish(true)
-    .setDamage(1.0)
-    .setFireTicks(160)
+  fire.setUseVanillaEntityFireAnimation(true)
 })
 
 configureFire('minecraft:soul_fire', fire => {
@@ -31,10 +24,16 @@ configureFire('dungeonsdelight:living_fire', fire => {
   fire.setDefinitionColor(0x77FF62)
     .setAutoEntityFireColor(true)
     .setBlockRainExtinguish(false)
-    .setBlockWaterExtinguish(true)
-    .setEntityRainExtinguish(true)
-    .setEntityWaterExtinguish(true)
-    .setDamage(1.0)
+    .setBlockWaterExtinguish(false)
+    .setEntityRainExtinguish(false)
+    .setEntityWaterExtinguish(false)
+    .setDamage(2.0)
+    .addAttributeModifier({
+      attribute: 'minecraft:generic.armor',
+      uuid: 'morefire:living_fire_armor',
+      operation: 'addition',
+      amount: -4.0
+    })
     .setFireTicks(160)
 })
 
@@ -56,17 +55,10 @@ configureFire('netherexp:ancient_fire', fire => {
     .setBlockWaterExtinguish(false)
     .setEntityRainExtinguish(false)
     .setEntityWaterExtinguish(false)
-    .setDamage(0.0)
+    .setDamage(1.0)
     .setFireTicks(160)
 })
 
 configureFire('caverns_and_chasms:cupric_fire', fire => {
   fire.setDefinitionColor(0x4ED7CE)
-    .setAutoEntityFireColor(true)
-    .setBlockRainExtinguish(true)
-    .setBlockWaterExtinguish(true)
-    .setEntityRainExtinguish(true)
-    .setEntityWaterExtinguish(true)
-    .setDamage(0.5)
-    .setFireTicks(160)
 })

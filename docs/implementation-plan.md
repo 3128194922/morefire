@@ -17,7 +17,7 @@
 1. 将模板模组重命名为 `morefire`，主包使用 `com.morefire`。
 2. 通过 `MoreFireRegistry` 在注册完成后扫描方块注册表，记录所有 `BaseFireBlock` 的 ID、默认火焰伤害和运行时配置。
 3. 用 Mixin 统一接管 `BaseFireBlock` 的实体着火、雨水处理和水处理入口；通过实体扩展状态记录当前火焰 ID、着火总时长和已用时长。
-4. 火焰方块增加 `WATERLOGGED` 状态，实现配置为“不被水扑灭”时火焰与水共存；配置为可扑灭时恢复为空气或水。
+4. 火焰方块不增加 `WATERLOGGED` 状态，也不把水写入火焰方块；`setBlockWaterExtinguish(false)` 时阻止水替换火焰，特殊火焰方块本身可以替换水方块完成点燃。
 5. 用稳定 UUID 管理火焰专属 Attribute 修饰器；静态修饰器按火焰配置添加，动态修饰器服务端每 tick 按剩余着火时间更新，火焰结束或切换时清理。
 6. 可选 KubeJS 插件通过 `kubejs.plugins.txt` 延迟加载，注册 `MoreFire` 绑定和 `MoreFireEvents` 事件组。KubeJS 不存在时核心仍可运行。
 7. 添加兼容脚本，安全配置原版火焰、灵魂火、生灵火、末影火、远古火和铜绿火；脚本对未安装的模组跳过。
@@ -28,6 +28,7 @@
 MoreFire.get('minecraft:fire')
   .setEntityFireColor(0xFF6A00)
   .setAutoEntityFireColor(true)
+  .setUseVanillaEntityFireAnimation(true)
   .setBlockRainExtinguish(true)
   .setBlockWaterExtinguish(false)
   .setEntityRainExtinguish(true)

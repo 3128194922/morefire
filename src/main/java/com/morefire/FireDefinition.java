@@ -14,9 +14,12 @@ public final class FireDefinition {
     private final BaseFireBlock block;
     private final float defaultFireDamage;
     private float fireDamage;
+    /** null means keep vanilla's original minecraft:in_fire damage type. */
+    private ResourceLocation damageTypeId;
     private int definitionColor;
     private int entityFireColor;
     private boolean autoEntityFireColor = true;
+    private boolean useVanillaEntityFireAnimation;
     private boolean blockRainExtinguish = true;
     private boolean blockWaterExtinguish = true;
     private boolean entityRainExtinguish = true;
@@ -30,7 +33,8 @@ public final class FireDefinition {
         this.block = block;
         this.defaultFireDamage = defaultFireDamage;
         this.fireDamage = defaultFireDamage;
-        this.definitionColor = MoreFireColors.resolve(id);
+        // 具体火焰颜色由 KubeJS 兼容脚本配置；Java 端只提供统一默认值。
+        this.definitionColor = FireColor.DEFAULT;
         this.entityFireColor = definitionColor;
     }
 
@@ -42,9 +46,11 @@ public final class FireDefinition {
     public BaseFireBlock block() { return block; }
     public float defaultFireDamage() { return defaultFireDamage; }
     public float fireDamage() { return fireDamage; }
+    public ResourceLocation damageTypeId() { return damageTypeId; }
     public int definitionColor() { return definitionColor; }
     public int entityFireColor() { return autoEntityFireColor ? definitionColor : entityFireColor; }
     public boolean autoEntityFireColor() { return autoEntityFireColor; }
+    public boolean useVanillaEntityFireAnimation() { return useVanillaEntityFireAnimation; }
     public boolean blockRainExtinguish() { return blockRainExtinguish; }
     public boolean blockWaterExtinguish() { return blockWaterExtinguish; }
     public boolean entityRainExtinguish() { return entityRainExtinguish; }
@@ -56,11 +62,13 @@ public final class FireDefinition {
     public FireDefinition setEntityFireColor(int color) { this.entityFireColor = color & 0xFFFFFF; return this; }
     public FireDefinition setDefinitionColor(int color) { this.definitionColor = color & 0xFFFFFF; return this; }
     public FireDefinition setAutoEntityFireColor(boolean value) { this.autoEntityFireColor = value; return this; }
+    public FireDefinition setUseVanillaEntityFireAnimation(boolean value) { this.useVanillaEntityFireAnimation = value; return this; }
     public FireDefinition setBlockRainExtinguish(boolean value) { this.blockRainExtinguish = value; return this; }
     public FireDefinition setBlockWaterExtinguish(boolean value) { this.blockWaterExtinguish = value; return this; }
     public FireDefinition setEntityRainExtinguish(boolean value) { this.entityRainExtinguish = value; return this; }
     public FireDefinition setEntityWaterExtinguish(boolean value) { this.entityWaterExtinguish = value; return this; }
     public FireDefinition setFireDamage(float value) { this.fireDamage = Math.max(0.0F, value); return this; }
+    public FireDefinition setDamageType(ResourceLocation value) { this.damageTypeId = value; return this; }
     public FireDefinition setDefaultFireTicks(int value) { this.defaultFireTicks = Math.max(0, value); return this; }
 
     public FireDefinition addAttributeModifier(AttributeModifierDefinition modifier) {

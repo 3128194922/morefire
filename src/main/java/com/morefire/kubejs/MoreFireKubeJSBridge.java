@@ -27,5 +27,9 @@ final class MoreFireKubeJSBridge {
             context.setFireTicks(event.getFireTicks());
             if (result.interruptFalse()) context.cancel();
         });
+        MoreFireRuntime.addExtinguishListener(context -> {
+            if (MoreFireKubeJSPlugin.FIRE_EXTINGUISH == null) return;
+            MoreFireKubeJSPlugin.FIRE_EXTINGUISH.post(ScriptType.SERVER, new MoreFireExtinguishEventJS(context));
+        });
     }
 }

@@ -18,12 +18,15 @@ public final class MoreFireRegistry {
         if (scanned) return;
         synchronized (DEFINITIONS) {
             if (scanned) return;
+            int discovered = 0;
             ForgeRegistries.BLOCKS.getEntries().forEach(entry -> {
                 if (entry.getValue() instanceof BaseFireBlock fire) {
                     float damage = fire instanceof BaseFireBlockAccess access ? access.morefire$fireDamage() : 1.0F;
                     DEFINITIONS.putIfAbsent(entry.getKey().location(), new FireDefinition(entry.getKey().location(), fire, damage));
                 }
             });
+            discovered = DEFINITIONS.size();
+            MoreFireMod.LOGGER.info("MoreFire discovered {} BaseFireBlock definitions", discovered);
             scanned = true;
         }
     }
