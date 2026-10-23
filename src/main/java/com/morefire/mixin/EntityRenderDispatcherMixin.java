@@ -13,7 +13,6 @@ import net.minecraft.client.renderer.MultiBufferSource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
 
@@ -24,19 +23,10 @@ public abstract class EntityRenderDispatcherMixin {
     private static final Material MOREFIRE_WHITE_FIRE_MATERIAL_1 =
             new Material(TextureAtlas.LOCATION_BLOCKS, MoreFireRenderMaterials.ENTITY_FIRE_MASK_1);
 
-    @Redirect(
-            method = "renderFlame",
-            at = @At(value = "FIELD", target = "Lnet/minecraft/client/resources/model/ModelBakery;FIRE_0:Lnet/minecraft/client/resources/model/Material;"))
-    private Material morefire$replaceFire0() {
-        return MoreFireRuntime.useCustomRenderMaterial() ? MOREFIRE_WHITE_FIRE_MATERIAL_0 : ModelBakery.FIRE_0;
-    }
-
-    @Redirect(
-            method = "renderFlame",
-            at = @At(value = "FIELD", target = "Lnet/minecraft/client/resources/model/ModelBakery;FIRE_1:Lnet/minecraft/client/resources/model/Material;"))
-    private Material morefire$replaceFire1() {
-        return MoreFireRuntime.useCustomRenderMaterial() ? MOREFIRE_WHITE_FIRE_MATERIAL_1 : ModelBakery.FIRE_1;
-    }
+    // 注意：1.20.1 的 EntityRenderDispatcher.renderFlame 直接使用 ModelBakery.FIRE_0/FIRE_1 的
+    // sprite()（Material 仅用于取贴图），因此这里不再对 Material 字段做 @Redirect，而是直接替换
+    // sprite() 的返回值（见下方 morefire$forceGrayscaleFire0/1）。这样既保留自定义火焰配色，
+    // 又不会与 irons_lib 对同一 FIRE_0/FIRE_1 字段的 @Redirect 冲突。
 
     @org.spongepowered.asm.mixin.injection.ModifyVariable(
             method = "renderFlame",
