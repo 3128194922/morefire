@@ -17,6 +17,7 @@ public final class MoreFireModelTest {
         testWaterBehavior();
         testEnvironmentExtinguishPolicy();
         testEnvironmentFireTickGuard();
+        testDeathFireVisualPolicy();
         testCustomEntityFlameSpritePolicy();
         testEntityFireStateTransitions();
         testAttributeModifierIdentity();
@@ -108,6 +109,15 @@ public final class MoreFireModelTest {
                 "negative non-environmental fire tick writes are not blocked");
         check(!MoreFireRuntime.shouldBlockEnvironmentFireClear(0, true, true),
                 "natural fire expiry is not blocked");
+    }
+
+    private static void testDeathFireVisualPolicy() {
+        check(MoreFireRuntime.shouldKeepDeathFireVisual(false, 20),
+                "dead entity keeps custom fire visual while fire ticks remain");
+        check(!MoreFireRuntime.shouldKeepDeathFireVisual(true, 20),
+                "living entity does not use the death visual branch");
+        check(!MoreFireRuntime.shouldKeepDeathFireVisual(false, 0),
+                "dead entity does not keep visual after fire expiry");
     }
 
     private static void testVanillaEntityFireAnimationOption() {

@@ -71,6 +71,10 @@ public final class MoreFireRuntime {
         return requestedTicks < 0 && inEnvironment && preserveFire;
     }
 
+    public static boolean shouldKeepDeathFireVisual(boolean alive, int remainingFireTicks) {
+        return !alive && remainingFireTicks > 0;
+    }
+
     public static boolean shouldUseFirstPersonCustomFire(boolean onFire, boolean trackedFire,
                                                           boolean vanillaAnimation, int color) {
         return onFire && trackedFire && !vanillaAnimation && color >= 0;
@@ -260,7 +264,7 @@ public final class MoreFireRuntime {
             if (access.morefire$syncedFireId() == null) state.clear();
             return;
         }
-        if (entity.getRemainingFireTicks() <= 0 || (!entity.isAlive() && !entity.level().isClientSide)) {
+        if (entity.getRemainingFireTicks() <= 0) {
             ExtinguishCause cause = environmentCause(entity);
             removeAttributes(entity, state.currentFireId());
             fireExtinguished(new FireExtinguishContext(entity, entity.level(), entity.blockPosition(),
@@ -268,6 +272,13 @@ public final class MoreFireRuntime {
             state.clear();
             access.morefire$setSyncedFireId(null);
             access.morefire$setEntityExtinguishPolicy(true, true);
+            return;
+        }
+        // 死亡动画期间保留自定义火焰外观；此时不再结算伤害或属性。
+        if (shouldKeepDeathFireVisual(entity.isAlive(), entity.getRemainingFireTicks())) {
+            state.syncRemaining(entity.getRemainingFireTicks());
+            FireDefinition definition = MoreFireRegistry.get(state.currentFireId());
+            if (definition != null) syncEntityDefinition(access, state.currentFireId(), definition);
             return;
         }
         state.syncRemaining(entity.getRemainingFireTicks());
