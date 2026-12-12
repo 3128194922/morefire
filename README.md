@@ -30,7 +30,7 @@ MoreFire.get('minecraft:fire')
 
 该选项默认是 `false`。关闭时，自定义火焰使用基于原版火焰素材生成的灰度动画，并按照 `setEntityFireColor(...)` 或 `setDefinitionColor(...)` 染色。它只影响实体身上的火焰，不影响火焰方块自身的贴图。
 
-`setBlockWaterExtinguish(false)` 不会给火焰附加水方块，而是阻止水替换该火焰；特殊火焰方块仍可直接替换水方块放置。`setEntityWaterExtinguish(false)` 时，实体着火进入水中仍会保持燃烧和燃烧动画。
+`setBlockWaterExtinguish(false)` 不会给火焰附加水方块，而是阻止水替换该火焰；特殊火焰方块仍可直接替换水方块放置。`setEntityWaterExtinguish(false)` 时，实体着火进入水中仍会保持燃烧、燃烧动画和持续伤害，但燃烧时间仍按火焰配置正常倒计时结束，并且不会再反复播放水中熄灭音效。
 
 ### 灭火规则
 

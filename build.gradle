@@ -155,6 +155,9 @@ dependencies {
     if (kubejsLibs.isEmpty()) {
         kubejsLibs = fileTree(dir: '../其他项目/shiledattack/libs', includes: ['kubejs-forge-*.jar', 'rhino-forge-*.jar'])
     }
+    if (kubejsLibs.isEmpty()) {
+        kubejsLibs = fileTree(dir: '../shiledattack/libs', includes: ['kubejs-forge-*.jar', 'rhino-forge-*.jar'])
+    }
     compileOnly kubejsLibs
     compileOnly fileTree(dir: '../其他项目/KubeJS-2001/.gradle/loom-cache', includes: ['**/rhino-forge-*.jar'])
 

@@ -100,6 +100,8 @@ public final class MoreFireModelTest {
     private static void testEnvironmentFireTickGuard() {
         check(MoreFireRuntime.shouldBlockEnvironmentFireClear(-20, true, true),
                 "negative environmental fire tick writes are blocked for protected fire");
+        check(MoreFireRuntime.shouldBlockEnvironmentFireClear(-1, true, true),
+                "vanilla water fire tick writes are blocked for protected fire");
         check(!MoreFireRuntime.shouldBlockEnvironmentFireClear(-20, true, false),
                 "negative environmental fire tick writes are allowed for extinguishable fire");
         check(!MoreFireRuntime.shouldBlockEnvironmentFireClear(-20, false, true),

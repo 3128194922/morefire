@@ -135,6 +135,11 @@ public abstract class EntityMixin implements MoreFireEntityAccess {
         if (MoreFireRuntime.shouldPreserveFireFromEnvironment((Entity) (Object) this)) callback.cancel();
     }
 
+    @Inject(method = "playEntityOnFireExtinguishedSound", at = @At("HEAD"), cancellable = true)
+    private void morefire$suppressEnvironmentExtinguishSound(CallbackInfo callback) {
+        if (MoreFireRuntime.shouldPreserveFireFromEnvironment((Entity) (Object) this)) callback.cancel();
+    }
+
     @Inject(method = "setRemainingFireTicks", at = @At("HEAD"), cancellable = true)
     private void morefire$preserveNegativeEnvironmentFireTicks(int ticks, CallbackInfo callback) {
         Entity entity = (Entity) (Object) this;
@@ -152,11 +157,6 @@ public abstract class EntityMixin implements MoreFireEntityAccess {
     private void morefire$environmentFireTicks(Entity entity, int ticks) {
         if (ticks <= 0 && MoreFireRuntime.shouldPreserveFireFromEnvironment(entity)) return;
         entity.setRemainingFireTicks(ticks);
-    }
-
-    @Inject(method = "tryCheckInsideBlocks", at = @At("TAIL"))
-    private void morefire$restoreWaterFire(CallbackInfo callback) {
-        MoreFireRuntime.restoreWaterFire((Entity) (Object) this);
     }
 
     @org.spongepowered.asm.mixin.injection.Redirect(

@@ -108,14 +108,6 @@ public final class MoreFireRuntime {
                 definition.entityWaterExtinguish(), definition.entityRainExtinguish());
     }
 
-    public static void restoreWaterFire(Entity entity) {
-        if (!shouldPreserveFireFromEnvironment(entity)) return;
-        MoreFireEntityAccess access = (MoreFireEntityAccess) entity;
-        if (access.morefire$fireState().currentFireId() != null && entity.getRemainingFireTicks() <= 0) {
-            entity.setRemainingFireTicks(Math.max(1, access.morefire$fireState().remainingTicks()));
-        }
-    }
-
     public static boolean handleFireContact(BlockState state, Level level, BlockPos pos, Entity entity) {
         if (!(state.getBlock() instanceof BaseFireBlock)) return true;
         ResourceLocation attemptedId = ForgeRegistries.BLOCKS.getKey(state.getBlock());
