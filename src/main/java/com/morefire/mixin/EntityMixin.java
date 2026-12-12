@@ -155,7 +155,12 @@ public abstract class EntityMixin implements MoreFireEntityAccess {
             method = "baseTick",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/Entity;setRemainingFireTicks(I)V"))
     private void morefire$environmentFireTicks(Entity entity, int ticks) {
-        if (ticks <= 0 && MoreFireRuntime.shouldPreserveFireFromEnvironment(entity)) return;
+        if (MoreFireRuntime.shouldBlockEnvironmentFireClear(
+                ticks,
+                entity.isInWaterRainOrBubble(),
+                MoreFireRuntime.shouldPreserveFireFromEnvironment(entity))) {
+            return;
+        }
         entity.setRemainingFireTicks(ticks);
     }
 
